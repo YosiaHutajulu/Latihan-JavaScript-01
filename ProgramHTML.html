@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Kalkulator Prompt & Alert</title>
+  <style>
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+      background-color: #2b2b2b;
+      color: #111;
+    }
+    .card {
+      padding: 20px 28px;
+      border-radius: 12px;
+      box-shadow: 0 6px 20px #141e3c14;
+      background: #dbdbdb;
+      text-align: center;
+    }
+    button {
+      margin-top: 12px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      background: #2b6ef6;
+      color: white;
+      font-weight: 600;
+    }
+    small { color: #555; display:block; margin-top:8px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Kalkulator Sederhana</h1>
+    <button id="Start">Mulai Kalkulator</button>
+  </div>
+
+  <script>
+    function kalkulator() {
+      const aRaw = prompt("Masukkan angka 1:");
+      if (aRaw === null) { alert("Dibatalkan."); return; }
+      const a = parseFloat(aRaw.trim());
+      if (isNaN(a)) { alert("Input pertama bukan angka yang valid."); return; }
+
+      const op = prompt("Masukkan operator (+, -, *, /):");
+      if (op === null) { alert("Dibatalkan."); return; }
+      const operator = op.trim();
+
+      const bRaw = prompt("Masukkan angka 2:");
+      if (bRaw === null) { alert("Dibatalkan."); return; }
+      const b = parseFloat(bRaw.trim());
+      if (isNaN(b)) { alert("Input kedua bukan angka yang valid."); return; }
+
+      let hasil;
+      switch (operator) {
+        case '+':
+          hasil = a + b;
+          break;
+        case '-':
+          hasil = a - b;
+          break;
+        case '*':
+        case 'x':
+        case 'X':
+          hasil = a * b;
+          break;
+        case '/':
+          if (b === 0) {
+            alert("Error: pembagian dengan nol tidak diperbolehkan.");
+            return;
+          }
+          hasil = a / b;
+          break;
+        default:
+          alert("Operator tidak dikenal. Gunakan salah satu dari: +, -, *, /");
+          return;
+      }
+
+
+      function formatNumber(n) {
+
+        if (Number.isFinite(n)) {
+          if (Math.abs(n - Math.round(n)) < 1e-12) return String(Math.round(n));
+
+          return parseFloat(n.toFixed(12)).toString();
+        }
+        return String(n);
+      }
+
+      alert("Hasil: " + formatNumber(hasil));
+    }
+
+
+    document.getElementById("Start").addEventListener("click", kalkulator);
+
+    window.addEventListener("load", function() {
+
+      setTimeout(kalkulator, 100);
+    });
+  </script>
+</body>
+</html>
